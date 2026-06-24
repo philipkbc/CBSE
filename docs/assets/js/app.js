@@ -88,6 +88,161 @@ function escapeAttr(value) {
     .replace(/>/g, "&gt;");
 }
 
+const subjectStudios = {
+  science: {
+    label: "Discovery studio",
+    headline: "Plan, test, observe, explain.",
+    intro: "This chapter is ready to become a full experiment page. The starter studio shows how the lesson will grow into lab work, notes, question practice, and projects.",
+    visual: "science",
+    chips: ["Prediction", "Observation", "Inference", "Safety"],
+    prompts: {
+      lab: "A guided experiment will let students change one variable, watch the result, and record observations.",
+      notes: "Notes will be split into small, exam-friendly cards with key terms and must-know facts.",
+      qa: "Question practice will include short answers, long answers, blanks, matching, and instant feedback.",
+      revision: "Revision mode will turn the chapter into flashcards and printable worksheets.",
+      projects: "Projects will connect the chapter to home, classroom, and local examples."
+    }
+  },
+  maths: {
+    label: "Maths practice studio",
+    headline: "Move numbers, spot patterns, solve step by step.",
+    intro: "This starter animation turns a future maths lesson into a visual practice space with worked examples, quick checks, and timed revision.",
+    visual: "maths",
+    chips: ["Example", "Pattern", "Practice", "Speed"],
+    prompts: {
+      lab: "An animated number board will show how each rule changes the answer one step at a time.",
+      notes: "Formula cards and worked examples will keep the method visible while solving.",
+      qa: "Practice will mix one-mark, two-mark, word problems, and challenge problems.",
+      revision: "Flashcards will test formulas, definitions, and common mistake traps.",
+      projects: "Maths projects can use shopping bills, measurements, graphs, and classroom data."
+    }
+  },
+  social: {
+    label: "Map and timeline studio",
+    headline: "Connect places, people, dates, and ideas.",
+    intro: "This starter animation prepares social science chapters for maps, timelines, source reading, and exam-answer practice.",
+    visual: "social",
+    chips: ["Map", "Timeline", "Cause", "Effect"],
+    prompts: {
+      lab: "Interactive map and timeline activities will help students place events and regions correctly.",
+      notes: "Notes will separate key dates, places, vocabulary, and cause-effect links.",
+      qa: "Question practice will train point-wise answers for history, civics, and geography.",
+      revision: "Revision will focus on fast facts, map labels, and keyword recall.",
+      projects: "Projects can include posters, local surveys, timelines, and map notebooks."
+    }
+  },
+  english: {
+    label: "Reading studio",
+    headline: "Read, notice, speak, write.",
+    intro: "This starter animation prepares English lessons for comprehension, vocabulary, grammar, and writing practice.",
+    visual: "language",
+    chips: ["Read", "Meaning", "Grammar", "Write"],
+    prompts: {
+      lab: "The activity area will animate story flow, word meanings, sentence building, and paragraph planning.",
+      notes: "Notes will capture summary, characters, themes, vocabulary, and grammar points.",
+      qa: "Practice will include comprehension, meanings, grammar, and writing prompts.",
+      revision: "Revision cards will drill spellings, meanings, grammar rules, and key lines.",
+      projects: "Projects can include speech practice, diary writing, posters, and book reviews."
+    }
+  },
+  hindi: {
+    label: "Bhasha studio",
+    headline: "Shabd, arth, vakya, abhyas.",
+    intro: "This starter animation prepares Hindi lessons for meanings, grammar, reading, and answer writing practice.",
+    visual: "language",
+    chips: ["Pathan", "Shabdarth", "Vyakaran", "Lekhan"],
+    prompts: {
+      lab: "The activity area will animate word meanings, sentence order, grammar patterns, and writing flow.",
+      notes: "Notes will include summary, difficult words, grammar, and value points.",
+      qa: "Question practice will cover short answers, long answers, meanings, blanks, and grammar.",
+      revision: "Revision will use flashcards for shabdarth, rules, and important answers.",
+      projects: "Projects can include recitation, paragraph writing, posters, and speaking practice."
+    }
+  },
+  sanskrit: {
+    label: "Sanskrit studio",
+    headline: "Patha, shabda, dhatu, prayoga.",
+    intro: "This starter animation prepares Sanskrit lessons for word forms, meanings, grammar tables, and translation practice.",
+    visual: "language",
+    chips: ["Shloka", "Artha", "Roop", "Anuvaad"],
+    prompts: {
+      lab: "The activity area will animate sentence order, word forms, meanings, and translation steps.",
+      notes: "Notes will include meanings, grammar tables, important forms, and chapter summary.",
+      qa: "Question practice will include meanings, translations, fill blanks, matching, and grammar.",
+      revision: "Revision cards will drill shabdaroop, dhaturoop, meanings, and grammar rules.",
+      projects: "Projects can include chanting, grammar charts, vocabulary cards, and translation notebooks."
+    }
+  },
+  computer: {
+    label: "Computer lab studio",
+    headline: "Click, connect, debug, create.",
+    intro: "This starter animation prepares computer chapters for diagrams, practical tasks, concept checks, and small build challenges.",
+    visual: "computer",
+    chips: ["Input", "Process", "Output", "Debug"],
+    prompts: {
+      lab: "Animated practicals will show data moving through devices, software steps, networks, or simple programs.",
+      notes: "Notes will separate definitions, diagrams, commands, shortcuts, and common uses.",
+      qa: "Practice will include definitions, differences, diagrams, MCQs, and practical questions.",
+      revision: "Revision will drill terms, full forms, diagrams, and step sequences.",
+      projects: "Projects can include typing tasks, presentations, spreadsheets, posters, and simple coding."
+    }
+  }
+};
+
+function studioForSubject(subject) {
+  return subjectStudios[subject.id] || subjectStudios.science;
+}
+
+function renderStudioVisual(studio, lesson) {
+  if (studio.visual === "maths") {
+    return `
+      <div class="starter-visual maths-motion" aria-hidden="true">
+        <div class="number-track"><span>2</span><span>4</span><span>8</span><span>16</span></div>
+        <div class="math-orbit"><b>+</b><b>-</b><b>x</b><b>=</b></div>
+        <div class="answer-pop">Rule</div>
+      </div>`;
+  }
+
+  if (studio.visual === "social") {
+    return `
+      <div class="starter-visual social-motion" aria-hidden="true">
+        <div class="map-card"><span></span><span></span><span></span></div>
+        <div class="timeline"><i></i><i></i><i></i><i></i></div>
+        <div class="compass">N</div>
+      </div>`;
+  }
+
+  if (studio.visual === "language") {
+    return `
+      <div class="starter-visual language-motion" aria-hidden="true">
+        <div class="page-stack"><span>${lesson.chapter}</span></div>
+        <div class="word-card one">Read</div>
+        <div class="word-card two">Mean</div>
+        <div class="word-card three">Write</div>
+      </div>`;
+  }
+
+  if (studio.visual === "computer") {
+    return `
+      <div class="starter-visual computer-motion" aria-hidden="true">
+        <div class="screen-grid"><span></span><span></span><span></span><span></span></div>
+        <div class="data-dot one"></div>
+        <div class="data-dot two"></div>
+        <div class="data-dot three"></div>
+        <div class="chip-core">CPU</div>
+      </div>`;
+  }
+
+  return `
+    <div class="starter-visual science-motion" aria-hidden="true">
+      <div class="flask"><span></span></div>
+      <div class="spark one"></div>
+      <div class="spark two"></div>
+      <div class="spark three"></div>
+      <div class="meter-pulse">Observe</div>
+    </div>`;
+}
+
 function init() {
   hydrateStateFromStorage();
   const page = document.body.dataset.page;
@@ -234,20 +389,24 @@ function renderLessonContent(subject, lesson, ready) {
 }
 
 function renderLockedPanel(subject, lesson) {
+  const studio = studioForSubject(subject);
+  const prompt = studio.prompts[state.mode] || studio.intro;
   return `
-    <section class="locked-panel">
-      <p class="eyebrow">Ready for conversion</p>
-      <h2>${subject.name} Chapter ${lesson.chapter}</h2>
-      <p>
-        The navigation page and lesson page are already working. This chapter can now be converted
-        from the textbook into rich notes, Q and A, animations, and lab activities just like Science
-        Chapter 4.
-      </p>
-      <div class="locked-options">
-        <span>Notes</span>
-        <span>Q and A</span>
-        <span>Lab</span>
-        <span>Projects</span>
+    <section class="locked-panel starter-panel">
+      <div class="starter-copy">
+        <p class="eyebrow">${studio.label}</p>
+        <h2>${subject.name} Chapter ${lesson.chapter}: ${lesson.title}</h2>
+        <p>${prompt}</p>
+        <div class="locked-options">
+          ${studio.chips.map((chip) => `<span>${chip}</span>`).join("")}
+        </div>
+      </div>
+      ${renderStudioVisual(studio, lesson)}
+      <div class="starter-roadmap">
+        <article><strong>1</strong><span>Collect exact textbook points</span></article>
+        <article><strong>2</strong><span>Add animated activities</span></article>
+        <article><strong>3</strong><span>Build exam practice</span></article>
+        <article><strong>4</strong><span>Publish revision sheets</span></article>
       </div>
     </section>`;
 }
