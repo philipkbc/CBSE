@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Class 7 Interactive Learning</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/theme-kids.css" />
+  </head>
+  <body data-page="home">
+    <header class="topbar glass">
+      <a class="brand" href="index.html" aria-label="Class 7 home">
+        <span class="brand-mark">7</span>
+        <span>
+          <strong>Class 7 Interactive</strong>
+          <small>CBSE learning studio</small>
+        </span>
+      </a>
+      <nav class="top-actions" aria-label="Quick links">
+        <a href="lessons.html?subject=science">Science Lessons</a>
+      </nav>
+    </header>
+
+    <main class="home-shell">
+      <section class="home-hero glass">
+        <div>
+          <button class="eyebrow greeting-edit" id="greetingName" type="button" aria-label="Edit greeting name">Hello, Roshan</button>
+          <h1>Choose a subject and start learning with notes, Q and A, and interactive labs.</h1>
+          <p>
+            A focused learning space for Class 7. Science is ready with the complete lesson list
+            and Chapters 2, 3, and 4 have full interactive learning experiences.
+          </p>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <b>LAB</b>
+        </div>
+      </section>
+
+      <section class="section-title">
+        <div>
+          <p class="eyebrow">Subjects</p>
+          <h2>Select a subject</h2>
+        </div>
+      </section>
+
+      <section class="subject-showcase" id="subjectGrid" aria-label="Subject list"></section>
+    </main>
+
+    <script src="classes/class-7/subjects/subjects.js"></script>
+    <script src="classes/class-7/subjects/science/shared.js"></script>
+    <script src="classes/class-7/subjects/science/lessons/chapter-2/content.js"></script>
+    <script src="classes/class-7/subjects/science/lessons/chapter-3/content.js"></script>
+    <script src="classes/class-7/subjects/science/lessons/chapter-4/content.js"></script>
+    <script src="classes/class-7/subjects/science/lessons/chapter-2/lab.js"></script>
+    <script src="classes/class-7/subjects/science/lessons/chapter-3/lab.js"></script>
+    <script src="classes/class-7/subjects/science/lessons/chapter-4/lab.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>

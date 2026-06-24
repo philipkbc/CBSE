@@ -1,0 +1,329 @@
+:root {
+  --bg: #fff8e8;
+  --surface: rgba(255, 255, 255, 0.9);
+  --solid: #ffffff;
+  --ink: #21153f;
+  --muted: #675f7b;
+  --line: rgba(80, 56, 132, 0.16);
+  --green: #13a67a;
+  --teal: #18a7c9;
+  --blue: #5a67f2;
+  --gold: #ffb72b;
+  --rust: #ff7b54;
+  --red: #e84868;
+  --violet: #7c3aed;
+  --coral: #ff6b6b;
+  --mint: #36d399;
+  --shadow: 0 26px 70px rgba(59, 37, 122, 0.16);
+  --soft-shadow: 0 14px 34px rgba(59, 37, 122, 0.12);
+}
+
+body {
+  background:
+    radial-gradient(circle at 8% 9%, rgba(255, 183, 43, 0.28), transparent 28%),
+    radial-gradient(circle at 88% 12%, rgba(124, 58, 237, 0.18), transparent 26%),
+    radial-gradient(circle at 75% 82%, rgba(24, 167, 201, 0.22), transparent 30%),
+    linear-gradient(135deg, #fff8e8 0%, #eefbff 48%, #fff0f6 100%);
+  font-family: "Baloo 2", "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+}
+
+body::before {
+  opacity: 0.36;
+  background-image:
+    radial-gradient(circle, rgba(124, 58, 237, 0.12) 2px, transparent 3px),
+    linear-gradient(rgba(24, 167, 201, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px, 36px 36px;
+}
+
+:focus-visible {
+  outline: 4px solid rgba(255, 183, 43, 0.95);
+  outline-offset: 4px;
+}
+
+.glass,
+.lab-card,
+.answer-bank,
+.exam-practice,
+.revision-hero,
+.facts-panel,
+.flashcard,
+.exam-section,
+.note-card,
+.project-card,
+.quiz-card,
+.answer-card {
+  border-radius: 22px;
+  border-color: rgba(124, 58, 237, 0.18);
+}
+
+.brand-mark {
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--violet), var(--teal));
+  box-shadow: inset 0 -5px rgba(0, 0, 0, 0.12);
+}
+
+.eyebrow,
+.greeting-edit {
+  color: var(--violet);
+  text-transform: none;
+}
+
+.greeting-edit {
+  display: inline-flex;
+  min-height: 0;
+  padding: 8px 12px;
+  border: 2px dashed rgba(124, 58, 237, 0.28);
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 950;
+}
+
+.top-actions a,
+.primary-link,
+.ghost-link,
+.mode-tab,
+.station-tab,
+.chip,
+.choice,
+.primary-btn,
+.ghost-btn {
+  border-radius: 999px;
+  box-shadow: inset 0 -4px rgba(33, 21, 63, 0.08);
+}
+
+.primary-btn,
+.primary-link {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+  color: #fff;
+}
+
+.ghost-btn,
+.ghost-link,
+.top-actions a {
+  background: #fff;
+  color: var(--violet);
+}
+
+.mode-tabs {
+  gap: 10px;
+  padding: 10px;
+}
+
+.mode-tab.active,
+.mode-tab[aria-selected="true"] {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--gold), var(--coral));
+  color: #2b1746;
+}
+
+.subject-card {
+  position: relative;
+  min-height: 210px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent), #fff 54%, rgba(255, 183, 43, 0.18));
+}
+
+.subject-card::before {
+  content: "📚";
+  position: absolute;
+  right: 18px;
+  top: 14px;
+  font-size: 2.2rem;
+}
+
+.subject-card:nth-child(1)::before { content: "🔬"; }
+.subject-card:nth-child(2)::before { content: "➗"; }
+.subject-card:nth-child(3)::before { content: "🌍"; }
+.subject-card:nth-child(4)::before { content: "📖"; }
+.subject-card:nth-child(5)::before { content: "📝"; }
+.subject-card:nth-child(6)::before { content: "🪷"; }
+.subject-card:nth-child(7)::before { content: "💻"; }
+
+.lesson-card.ready,
+.note-card:nth-child(4n + 1) {
+  background: linear-gradient(135deg, rgba(54, 211, 153, 0.18), #fff);
+}
+
+.note-card:nth-child(4n + 2),
+.quiz-card.correct {
+  background: linear-gradient(135deg, rgba(90, 103, 242, 0.14), #fff);
+}
+
+.note-card:nth-child(4n + 3),
+.quiz-card.wrong {
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.14), #fff);
+}
+
+.note-card:nth-child(4n) {
+  background: linear-gradient(135deg, rgba(255, 183, 43, 0.2), #fff);
+}
+
+.choice.correct::before {
+  content: "✓ ";
+  color: var(--green);
+  font-weight: 950;
+}
+
+.choice.wrong::before {
+  content: "✕ ";
+  color: var(--red);
+  font-weight: 950;
+}
+
+.revision-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: clamp(18px, 3vw, 28px);
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.14), rgba(24, 167, 201, 0.12), #fff);
+  box-shadow: var(--soft-shadow);
+}
+
+.revision-hero p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.progress-ring {
+  display: grid;
+  width: 164px;
+  aspect-ratio: 1;
+  place-items: center;
+  justify-self: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, #fff 0 58%, transparent 59%),
+    conic-gradient(var(--green) calc(var(--progress) * 1%), rgba(124, 58, 237, 0.14) 0);
+  color: var(--violet);
+  text-align: center;
+  box-shadow: var(--soft-shadow);
+}
+
+.progress-ring strong {
+  display: block;
+  font-size: 2rem;
+}
+
+.progress-ring span {
+  max-width: 92px;
+  margin-top: -38px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.revision-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.facts-panel {
+  margin-bottom: 16px;
+  padding: 18px;
+  background: #fff;
+  box-shadow: var(--soft-shadow);
+}
+
+.facts-panel ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.facts-panel li {
+  padding: 12px;
+  border-radius: 16px;
+  background: #f6f3ff;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.flashcard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.flashcard {
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--soft-shadow);
+}
+
+.flashcard.learned {
+  border-color: rgba(19, 166, 122, 0.55);
+}
+
+.flashcard-face {
+  display: grid;
+  width: 100%;
+  min-height: 190px;
+  padding: 18px;
+  border: 0;
+  background: linear-gradient(135deg, rgba(255, 183, 43, 0.18), rgba(24, 167, 201, 0.12));
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.flashcard-face strong {
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.flashcard-face p {
+  align-self: end;
+  margin: 0;
+  color: var(--violet);
+  font-weight: 950;
+}
+
+.flashcard-back {
+  padding: 16px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.flashcard.open {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1080px) {
+  .flashcard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .revision-hero,
+  .facts-panel ul,
+  .flashcard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-ring {
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+

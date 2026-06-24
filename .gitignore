@@ -1,0 +1,22 @@
+# Local/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Codex/local workspace files
+.agents/
+.codex/
+.codex_deps/
+
+# Generated archives and backups
+*.tar
+*.zip
+/science/
+/science-lesson-4/
+science-lesson-4-*/
+
+# Logs and temp files
+*.log
+tmp/
+temp/

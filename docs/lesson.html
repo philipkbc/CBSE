@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lesson | Class 7 Interactive</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/theme-kids.css" />
+  </head>
+  <body data-page="lesson">
+    <header class="topbar glass">
+      <a class="brand" href="index.html" aria-label="Class 7 home">
+        <span class="brand-mark">7</span>
+        <span>
+          <strong>Class 7 Interactive</strong>
+          <small id="lessonCrumb">Science lesson</small>
+        </span>
+      </a>
+      <nav class="top-actions" aria-label="Page links">
+        <a id="backToLessons" href="lessons.html?subject=science">Lessons</a>
+        <a href="index.html">Subjects</a>
+      </nav>
+    </header>
+
+    <main class="lesson-shell">
+      <section class="lesson-banner glass" id="lessonBanner"></section>
+
+      <nav class="mode-tabs glass" aria-label="Lesson options" role="tablist">
+        <button class="mode-tab active" id="tab-lab" data-mode="lab" type="button" role="tab" aria-selected="true" aria-controls="lessonContent">Lab</button>
+        <button class="mode-tab" id="tab-notes" data-mode="notes" type="button" role="tab" aria-selected="false" aria-controls="lessonContent">Notes</button>
+        <button class="mode-tab" id="tab-qa" data-mode="qa" type="button" role="tab" aria-selected="false" aria-controls="lessonContent">Q and A</button>
+        <button class="mode-tab" id="tab-revision" data-mode="revision" type="button" role="tab" aria-selected="false" aria-controls="lessonContent">Revision</button>
+        <button class="mode-tab" id="tab-projects" data-mode="projects" type="button" role="tab" aria-selected="false" aria-controls="lessonContent">Projects</button>
+      </nav>
+
+      <section id="lessonContent" role="tabpanel" tabindex="0" aria-live="polite"></section>
+    </main>
+
+    <script src="classes/class-7/subjects/subjects.js"></script>
+    <script src="classes/class-7/subjects/science/shared.js"></script>
+    <script src="classes/class-7/subjects/science/lessons/chapter-2/content.js"></script>
+    <script src="classes/class-7/subjects/science/lessons/chapter-3/content.js"></script>
+    <script src="classes/class-7/subjects/science/lessons/chapter-4/content.js"></script>
+    <script src="classes/class-7/subjects/science/lessons/chapter-2/lab.js"></script>
+    <script src="classes/class-7/subjects/science/lessons/chapter-3/lab.js"></script>
+    <script src="classes/class-7/subjects/science/lessons/chapter-4/lab.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
